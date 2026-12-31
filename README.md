@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="GambitFS Logo" width="112" />
+
+<br /><br />
+
 <img src="assets/banner.svg" alt="GambitFS Banner" width="100%" />
 
 <br />
@@ -43,15 +47,15 @@ Full color, alpha transparency, audio tracks, video streams, slides, formulas, f
 
 ---
 
-## 🖥️ Local Web UI
+## 🖥️ Desktop App
 
-Launch the zero-extra-dependency local web app (runs strictly on `127.0.0.1`, no files ever leave your machine):
+Launch **GambitFS** as a standalone local desktop application (UI is embedded directly inside `GambitFS.py` — no separate HTML, CSS, or JS files needed; runs strictly on desktop `127.0.0.1` and closes automatically when you close the window):
 
 ```bash
-python web_ui.py
+python GambitFS.py
 ```
 
-Opens automatically at `http://127.0.0.1:8765` (pass `--port <N>` or `--no-browser` if needed).
+Uses a dedicated frameless Edge/Chrome desktop window (`1280×860`, no tabs or address bar) with custom `assets/logo.png` / `assets/logo.ico` branding. Pass `--port <N>` or `--no-window` if needed.
 
 | Encode & Packet Layout | Interactive Board Inspector |
 | :---: | :---: |
