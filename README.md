@@ -16,7 +16,7 @@
 
 **Turn any file into a single, Chess.com-compatible PGN — and restore it bit-for-bit.**
 
-[Quick Start](#-how-to-use) · [How It Works](#-how-it-works) · [Supported Formats](#-supported-formats) · [CLI Options](#-optional-cli-flags)
+[Quick Start](#-how-to-use) · [Web UI](#-local-web-ui) · [How It Works](#-how-it-works) · [Supported Formats](#-supported-formats) · [CLI Options](#-optional-cli-flags)
 
 </div>
 
@@ -40,6 +40,33 @@ Full color, alpha transparency, audio tracks, video streams, slides, formulas, f
 | 🧩 | **Header-Independent** | Each game embeds a `nonce`, 24-bit `game_idx`, and CRC32 directly inside the moves—decoding still succeeds if PGN headers are stripped or games are shuffled. |
 | 📄 | **Single Output File** | Interactive mode asks only **2 prompts** and produces **one `.pgn` file** containing all games for that input (no extra `.bin` clutter or split folders). |
 | 🧠 | **Auto-Detection** | Inspects file signatures (OOXML ZIP internals, OLE2 Office streams, PDF headers, RIFF chunks, magic bytes) to classify files automatically. |
+
+---
+
+## 🖥️ Local Web UI
+
+Launch the zero-extra-dependency local web app (runs strictly on `127.0.0.1`, no files ever leave your machine):
+
+```bash
+python web_ui.py
+```
+
+Opens automatically at `http://127.0.0.1:8765` (pass `--port <N>` or `--no-browser` if needed).
+
+| Encode & Packet Layout | Interactive Board Inspector |
+| :---: | :---: |
+| <img src="assets/ui-encode.png" alt="GambitFS Web UI Encode view with BND2 packet layout" width="100%" /> | <img src="assets/ui-board.png" alt="GambitFS Web UI Board Inspector replaying an encoded chess game" width="100%" /> |
+
+<details>
+<summary><b>View Decode &amp; Inline Media Preview Screenshot</b></summary>
+<br />
+<img src="assets/ui-decode.png" alt="GambitFS Web UI Decode view showing SHA-256 verification and restored color PNG preview" width="100%" />
+</details>
+
+- **Encode tab:** Drag-and-drop any file, view real game/ply/compression stats, SHA-256 digest, proportional **BND2 + RS-16** packet byte layout, and download one single `.pgn` file.
+- **Decode tab:** Drop a `.pgn` or `.bin` container to verify RS-16 + CRC32 + SHA-256, preview restored raster images, audio, video, or text safely inline, and download exact original bytes.
+- **Board inspector:** Replay any encoded game move-by-move on an interactive SVG chessboard with keyboard controls (`←`/`→`, `Space`, `Home`/`End`), game selector, flip board, and Seven Tag Roster headers.
+- **Design system:** Documented in [`DESIGN.md`](DESIGN.md) — responsive from `320px` to `1440px+`, WCAG AA contrast, zero external CDN dependencies.
 
 ---
 
