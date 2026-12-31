@@ -17,6 +17,7 @@
 ![Error Correction](https://img.shields.io/badge/FEC-Reed--Solomon%20RS--16-F59E0B?style=for-the-badge)
 ![Integrity](https://img.shields.io/badge/Integrity-SHA--256%20Verified-38BDF8?style=for-the-badge)
 ![Lossless](https://img.shields.io/badge/Storage-100%25%20Lossless-A78BFA?style=for-the-badge)
+![Open Source](https://img.shields.io/badge/Open%20Source-Welcome-2DD4BF?style=for-the-badge)
 
 **Turn any file into a single, Chess.com-compatible PGN — and restore it bit-for-bit.**
 
@@ -28,7 +29,7 @@
 
 ## ✨ What Is GambitFS?
 
-**GambitFS** is a standalone Python tool (`main.py`) that encodes **any file or folder** into legal standard chess games (`.pgn`) and reconstructs the exact original file whenever you need it.
+**GambitFS** is an open-source, standalone Python desktop application (`GambitFS.py` + `main.py`) that encodes **any file or folder** into legal standard chess games (`.pgn`) and reconstructs the exact original file whenever you need it.
 
 Full color, alpha transparency, audio tracks, video streams, slides, formulas, fonts, and file extensions are preserved identically via a self-verifying **BND2** container protected by **Reed-Solomon error correction (RS-16)** and **SHA-256**.
 
@@ -175,6 +176,12 @@ Every format stores its exact original bytes losslessly—no re-encoding, no qua
 
 ---
 
+## 🌐 Open Source
+
+**GambitFS** is an open-source project. Contributions, bug reports, feature ideas, and pull requests are welcome on [GitHub](https://github.com/Nirajmeena2008/GambitFS).
+
+---
+
 <div align="center">
-  <sub>Built with <code>python-chess</code> &amp; <code>reedsolo</code> · <b>GambitFS</b></sub>
+  <sub>Open-source project built with <code>python-chess</code> &amp; <code>reedsolo</code> · <b>GambitFS</b></sub>
 </div>
